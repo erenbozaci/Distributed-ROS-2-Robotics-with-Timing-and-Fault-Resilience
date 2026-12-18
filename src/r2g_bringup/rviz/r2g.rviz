@@ -12,7 +12,7 @@ Visualization Manager:
       Name: Grid
       Enabled: true
       Cell Size: 1
-      Plane Cell Count: 30
+      Plane Cell Count: 60
       Color: 200; 200; 200
       Alpha: 0.3
     - Class: rviz_default_plugins/Map
@@ -102,7 +102,7 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
       Name: Current View
-      Scale: 55
+      Scale: 43
       X: 12
       Y: 7
       Angle: 0

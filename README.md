@@ -6,8 +6,15 @@ Robot Tasarımı ve Uygulamaları (2026–2027) · **Konu No: 24** · Alan: Dist
 **Grup G02:** Fatih Soyer · Batuhan Özdemir · Yusuf Pehlivan · Yasin Can Keleş · Eren Bozacı
 
 > **Durum (2026-12-18):** Kod, simülasyon, birim testleri, deney paketi (106 koşu + QoS kıyaslaması), sonuç tabloları,
-> şekiller ve teorik rapor tamamlandı. **Eksikler:** üyelerin CV'leri (`cv/`), Ubuntu üzerinde RViz doğrulaması. Humble ile demo geçti.
+> şekiller ve teorik rapor tamamlandı. Ubuntu 22.04 ve ROS 2 Humble üzerinde RViz doğrulandı. Üyelerin CV'leri henüz eklenmedi.
 > Ayrıntı için [İlerleme Günlüğü](#9-yol-haritası-ve-ilerleme-günlüğü).
+
+### RViz2 ile canlı simülasyon
+
+![RViz2 ekranında fabrika haritası, robotun konumu, lidar taraması ve planlanan rota](assets/rviz_humble.png)
+
+Ubuntu 22.04 ve ROS 2 Humble üzerinde çalışan dağıtık simülasyondan alınan ekran görüntüsü.
+Mavi çizgi robotun planlanan rotasını (`/plan`), kırmızı noktalar lidar ölçümlerini (`/scan`) gösterir.
 
 | Kontrolcü çöktü — guard **var** | Kontrolcü çöktü — guard **yok** |
 |---|---|
@@ -40,7 +47,7 @@ yol noktalarını sırayla ziyaret eden diferansiyel sürüşlü bir mobil robot
 | İP5 | Hata enjeksiyonu ve deney çalıştırıcısı, izleme/tanılama | tamam |
 | İP6 | Deney paketi (E1–E11 + QoS kıyaslama) ve analiz | tamam |
 | İP7 | Teorik rapor | tamam |
-| İP8 | CV'ler, Ubuntu doğrulaması | Humble demosu geçti. CV ve RViz kontrolü bekliyor. |
+| İP8 | CV'ler, Ubuntu doğrulaması | Humble demosu ve RViz doğrulandı. CV dosyaları bekleniyor. |
 
 **Kapsam dışı:** gerçek donanım, birden çok fiziksel makine, fizik tabanlı simülasyon, sert gerçek zaman güvencesi
 (bkz. [rapor §6.5](docs/rapor.md#65-sınırlılıklar)).
@@ -257,7 +264,6 @@ dizüstü bilgisayarda alındı; E3–E8 tek tekrarlıdır.
 **Kalan işler**
 
 1. Beş üyenin CV'lerinin `cv/` klasörüne eklenmesi.
-2. Ubuntu üzerinde RViz doğrulamasının tamamlanması.
 3. İsteğe bağlı: tek tekrarlı deneylerin (E3–E8) çoğaltılması; rapor §7'deki gelecek çalışma maddeleri.
 
 | Tarih | Yapılan çalışma | Mevcut durum / sorun | Sonraki adım |
