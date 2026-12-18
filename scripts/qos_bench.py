@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """QoS mikro-kiyaslamayi iki DDS uygulamasiyla kosturur -> results/qos_bench/{fastdds,cyclonedds}.csv
 
-    pixi run qos-bench
+    python3 scripts/qos_bench.py
 """
 import os
 import subprocess

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Tum deney kosularini toplar: results/summary.csv, results/tables/*.md, results/figures/*.png
 
-    pixi run python scripts/analyze.py            # mevcut summary.json'lari kullan
-    pixi run python scripts/analyze.py --redo     # ham CSV'lerden yeniden ozetle
+    python3 scripts/analyze.py            # mevcut summary.json'lari kullan
+    python3 scripts/analyze.py --redo     # ham CSV'lerden yeniden ozetle
 """
 from __future__ import annotations
 

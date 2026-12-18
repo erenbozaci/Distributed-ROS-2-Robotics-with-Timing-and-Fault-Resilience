@@ -6,7 +6,7 @@
 
 > Bu rapordaki bütün sayılar, bu depodaki kodun `scenarios/suite.yaml` ile tanımlı deney paketi çalıştırılarak
 > üretilmiştir. Ham ölçümler `results/runs/`, özet tablolar `results/tables/`, şekiller `results/figures/`
-> altındadır; `pixi run suite && pixi run analyze` komutlarıyla yeniden üretilebilir.
+> altındadır; `python3 scripts/run_suite.py && python3 scripts/analyze.py` komutlarıyla yeniden üretilebilir.
 
 ---
 
@@ -372,7 +372,7 @@ ya da gerçek bir robotla çalıştırılabilir.
 |---|---|
 | Bilgisayar | HP Victus 16 dizüstü, 13. nesil Intel Core (hibrit mimari, 20 mantıksal çekirdek), 16 GB RAM |
 | İşletim sistemi | Windows 11 Pro (10.0.26200) — gerçek zamanlı olmayan genel amaçlı çekirdek |
-| ROS 2 | Jazzy Jalisco (RoboStack / conda-forge, `pixi` ile), Python 3.12, `rclpy` |
+| ROS 2 | Jazzy Jalisco (RoboStack / conda-forge), Python 3.12, `rclpy` |
 | DDS | eProsima Fast DDS (varsayılan; SHM + UDP), Eclipse Cyclone DDS |
 | Zamanlayıcı | Windows zamanlayıcı çözünürlüğü `timeBeginPeriod(1)` ile 1 ms'ye indirildi; süreçler güç kısıtlamasından (`ProcessPowerThrottling`) çıkarıldı |
 
@@ -772,7 +772,6 @@ sorunlardır. İlk iki tam deney paketi bu nedenlerle atıldı.
 | Tek seferlik hedefin kaybı | Kayıplı hatta robot hiç hareket etmedi, guard %100 NOMINAL | İlk bağlantı emülatörü RELIABLE akışları da düşürüyordu; bir kez yayınlanan `/goal` kayboldu | Emülatörde güvenilir akışlar yeniden gönderim gecikmesi alır; (gerçek sistemde: hedefin periyodik yinelenmesi) |
 | Eski gözlemle konum sapması | Derin kuyruklu koşuda konum hatası 1,7 m | EKF süreç gürültüsü iyimserdi; eski gözlemler kapıda reddedildi ve hata büyüdü | Yola göre doğrusal süreç gürültüsü, uyarlanabilir kapı |
 | Cyclone DDS yerel keşif | Düğümler birbirini görmedi | `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` bu kurulumda Cyclone ile çalışmıyor | Cyclone için `SUBNET` |
-| `ros2` komutu açılmıyor | "failed to create process" | Ortam yolu boşluk içeriyor ("robot proje") | `scripts/launch.py` sarmalayıcısı (`pixi run launch`) |
 
 Dördüncü satır özellikle öğreticidir: sistem "sağlıklı" görünürken görev ilerlemiyordu, çünkü guard yalnızca
 **periyodik** akışları izler. Olay tabanlı, tek seferlik mesajların (hedef, kip değişimi) kaybı zamanlama tabanlı

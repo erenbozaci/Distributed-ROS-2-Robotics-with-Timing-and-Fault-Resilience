@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Bir deney kosusunun kayitlarindan animasyon (GIF) uretir: robot, lidar, plan, guard durumu, hatalar.
 
-    pixi run python scripts/render_gif.py results/runs/E7_node_crash/kill_controller__r1 assets/kill_controller.gif
+    python3 scripts/render_gif.py results/runs/E7_node_crash/kill_controller__r1 assets/kill_controller.gif
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Algoritma birim testleri (ROS gerektirmez):  pixi run test"""
+"""Algoritma birim testleri (ROS gerektirmez):  python3 -m pytest -q tests"""
 import math
 import os
 import sys

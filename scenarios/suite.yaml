@@ -1,4 +1,4 @@
-# Deney paketi. `pixi run suite` hepsini sirayla kosturur; `--only E7` tek deneyi kosturur.
+# Deney paketi. `python3 scripts/run_suite.py` hepsini sirayla kosturur; `--only E7` tek deneyi kosturur.
 # Her kosu: results/runs/<deney>/<kosu>__r<tekrar>/  (ham CSV + summary.json + grafikler)
 defaults: {waypoint_count: 3, duration_max: 100}
 

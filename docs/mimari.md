@@ -192,5 +192,5 @@ Canlı izleme için:
 ```bash
 ros2 topic echo /diagnostics          # konu hızı, veri yaşı, jitter, düğüm canlılığı
 ros2 topic echo /guard/state          # guard durum geçişleri ve nedenleri
-pixi run launch monitor_table:=true rviz:=false   # terminalde saniyelik tablo
+ros2 launch r2g_bringup r2g.launch.py monitor_table:=true rviz:=false   # terminalde saniyelik tablo
 ```

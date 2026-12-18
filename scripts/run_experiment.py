@@ -3,7 +3,7 @@
 surec kaynak kullanimini ornekler ve tum olcumleri results/runs/<ad>/ altina yazar.
 
 Kullanim:
-    pixi run python scripts/run_experiment.py --scenario scenarios/demo_distributed.yaml
+    python3 scripts/run_experiment.py --scenario scenarios/demo_distributed.yaml
 Yerlesim kipleri (mode):
     central      : tum dugumler tek surec (all_in_one), executor: single | multi
     distributed  : dugum basina bir surec, ayni makine

@@ -6,7 +6,7 @@ Robot Tasarımı ve Uygulamaları (2026–2027) · **Konu No: 24** · Alan: Dist
 **Grup G02:** Fatih Soyer · Batuhan Özdemir · Yusuf Pehlivan · Yasin Can Keleş · Eren Bozacı
 
 > **Durum (2026-12-18):** Kod, simülasyon, birim testleri, deney paketi (106 koşu + QoS kıyaslaması), sonuç tabloları,
-> şekiller ve teorik rapor tamamlandı. **Eksikler:** üyelerin CV'leri (`cv/`), Ubuntu üzerinde Pixi/Jazzy doğrulaması. Humble ile demo geçti.
+> şekiller ve teorik rapor tamamlandı. **Eksikler:** üyelerin CV'leri (`cv/`), Ubuntu üzerinde RViz doğrulaması. Humble ile demo geçti.
 > Ayrıntı için [İlerleme Günlüğü](#9-yol-haritası-ve-ilerleme-günlüğü).
 
 | Kontrolcü çöktü — guard **var** | Kontrolcü çöktü — guard **yok** |
@@ -40,7 +40,7 @@ yol noktalarını sırayla ziyaret eden diferansiyel sürüşlü bir mobil robot
 | İP5 | Hata enjeksiyonu ve deney çalıştırıcısı, izleme/tanılama | tamam |
 | İP6 | Deney paketi (E1–E11 + QoS kıyaslama) ve analiz | tamam |
 | İP7 | Teorik rapor | tamam |
-| İP8 | CV'ler, Ubuntu doğrulaması | Humble demosu geçti. CV ve Pixi/Jazzy kontrolü bekliyor. |
+| İP8 | CV'ler, Ubuntu doğrulaması | Humble demosu geçti. CV ve RViz kontrolü bekliyor. |
 
 **Kapsam dışı:** gerçek donanım, birden çok fiziksel makine, fizik tabanlı simülasyon, sert gerçek zaman güvencesi
 (bkz. [rapor §6.5](docs/rapor.md#65-sınırlılıklar)).
@@ -100,7 +100,7 @@ makinesi: [`docs/mimari.md`](docs/mimari.md).
 
 ## 5. Geliştirme araçları ve simülasyon ortamı
 
-ROS 2 Jazzy (RoboStack) · Python 3.12 / `rclpy` · Fast DDS ve Cyclone DDS · `pixi` · NumPy, SciPy, pandas,
+ROS 2 Humble · Python 3 / `rclpy` · Fast DDS ve Cyclone DDS · `colcon` · NumPy, SciPy, pandas,
 Matplotlib · RViz2 · pytest. Geliştirme ve ölçüm: Windows 11, 20 mantıksal çekirdek, 16 GB RAM.
 Simülasyon: `simulation/r2g_sim` (100 Hz kinematik, 360 ışınlı lidar, kayan odometri, çarpışma tespiti),
 dünya tanımı `simulation/r2g_sim/worlds/factory.yaml`.
@@ -113,7 +113,7 @@ dünya tanımı `simulation/r2g_sim/worlds/factory.yaml`.
 | `src/r2g_chaos/` | Ağ emülatörü, CPU yükü, QoS kıyaslama |
 | `src/r2g_bringup/` | Launch dosyası, parametreler, RViz ayarı, yerleşim tabloları |
 | `simulation/` | Simülatör düğümü ve dünya dosyası |
-| `scripts/` | Deney çalıştırıcı, analiz, GIF üretici, launch sarmalayıcısı |
+| `scripts/` | Deney çalıştırıcı, analiz, GIF üretici |
 | `scenarios/` | Deney senaryoları (`suite.yaml`, `demo_distributed.yaml`) |
 | `tests/` | Algoritma ve deney yönetimi testleri |
 | `docs/` | [Teorik rapor](docs/rapor.md) ve [mimari belgesi](docs/mimari.md) |
@@ -121,91 +121,73 @@ dünya tanımı `simulation/r2g_sim/worlds/factory.yaml`.
 | `references/` | Kaynakça |
 | `cv/` | Grup üyelerinin CV'leri (**henüz eklenmedi**) |
 | `assets/` | Tanıtım GIF'leri |
-| `pixi.toml`, `requirements.txt` | Bağımlılıklar |
+| Paketlerdeki `package.xml` dosyaları | Bağımlılıklar |
 
 ## 7. Kurulum ve çalıştırma
 
-Tek gereksinim [`pixi`](https://pixi.sh) paket yöneticisidir; ROS 2 Jazzy dahil her şeyi proje klasörüne kurar
-(yönetici izni, ayrı ROS kurulumu gerekmez).
+Ubuntu 22.04, ROS 2 Humble Desktop ve Bash kullanın. Dört ROS 2 paketi aynı
+çalışma alanında derlenir. Simülasyon için Python ortamı oluşturmanız gerekmez.
 
-Windows:
-
-```bash
-winget install prefix-dev.pixi
-```
-
-Linux (Ubuntu 22.04 / 24.04):
+### İlk kurulum
 
 ```bash
-curl -fsSL https://pixi.sh/install.sh | sh
+source /opt/ros/humble/setup.bash
+sudo apt install python3-colcon-common-extensions python3-rosdep git
+# rosdep daha önce başlatılmadıysa bir kez sudo rosdep init çalıştırın.
+rosdep update
+mkdir -p ~/r2g_ws/src
+cd ~/r2g_ws
+git clone https://github.com/erenbozaci/Distributed-ROS-2-Robotics-with-Timing-and-Fault-Resilience.git src/r2g
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
 ```
 
-ZIP indirdiyseniz doğrudan `pixi.toml` bulunan dizine geçin.
+Depoyu zaten indirdiyseniz doğrudan depo kökünde de derleyebilirsiniz.
+Bu durumda bağımlılık ve derleme komutlarına hem `src` hem `simulation` dizinlerini verin.
 
 ```bash
-git clone https://github.com/erenbozaci/Distributed-ROS-2-Robotics-with-Timing-and-Fault-Resilience.git ros2-timing-fault-resilience
-cd ros2-timing-fault-resilience
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src simulation --ignore-src -r -y
+colcon build --base-paths src simulation --symlink-install
 ```
+
+### Başlatma
+
+Her yeni terminalde derleme yaptığınız dizinde aşağıdaki komutları çalıştırın.
+Varsayılan olarak dağıtık simülasyon ve RViz açılır. Çıkmak için Ctrl+C kullanın.
 
 ```bash
-pixi install
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch r2g_bringup r2g.launch.py
 ```
 
-Birim testlerini çalıştırın
+Grafik ekranı olmayan sistemlerde aşağıdaki komutu kullanın.
 
 ```bash
-pixi run test
+ros2 launch r2g_bringup r2g.launch.py rviz:=false monitor_table:=true
 ```
 
-Tek bir gösterim koşusu (tam görev, dağıtık yerleşim, ~75 s; çıktı `results/runs/demo_distributed/`):
+`mode` için `distributed`, `central`, `split_edge` veya `split_cloud` seçebilirsiniz.
+Tüm seçenekleri görmek için `ros2 launch r2g_bringup r2g.launch.py --show-args` çalıştırın.
+
+### İsteğe bağlı deneyler ve testler
+
+Aşağıdaki komutları ROS ortamı yüklüyken depo kökünde (ilk kurulumda
+`~/r2g_ws/src/r2g`) çalıştırın. Deney sırasında aynı ROS alanında başka bir
+simülasyon açık bırakmayın. Her satır ayrı bir çalıştırma örneğidir.
 
 ```bash
-pixi run demo
+sudo apt install python3-pytest python3-psutil python3-pandas python3-matplotlib python3-pil ros-humble-rmw-cyclonedds-cpp
+python3 -m pytest -q tests
+python3 scripts/run_experiment.py --scenario scenarios/demo_distributed.yaml
+python3 scripts/run_suite.py
+python3 scripts/qos_bench.py
+python3 scripts/analyze.py
+python3 scripts/render_gif.py results/runs/demo_distributed assets/demo.gif
 ```
 
-Tüm deney paketi (~1 saat 50 dk; yarıda kesilirse kaldığı yerden sürer), QoS kıyaslaması ve analiz:
-
-```bash
-pixi run suite
-```
-
-```bash
-pixi run qos-bench
-```
-
-```bash
-pixi run analyze
-```
-
-RViz ile canlı izleme (`ros2 launch`):
-
-```bash
-pixi run build
-```
-
-```bash
-pixi run launch mode:=distributed
-```
-
-`pixi run launch`, `ros2 launch r2g_bringup r2g.launch.py` komutunun sarmalayıcısıdır; aynı argümanları alır:
-`mode:=central|distributed|split_edge|split_cloud`, `executor:=single|multi`, `rviz:=true|false`,
-`guard:=true|false`, `link_delay_ms:=150`, `link_loss:=0.1`, `monitor_table:=true`.
-
-Bir koşudan animasyon üretmek:
-
-```bash
-pixi run python scripts/render_gif.py results/runs/demo_distributed assets/demo.gif
-```
-
-**Platform notları**
-
-- Windows 11 üzerinde daha önce Pixi/Jazzy ile deney paketi ve RViz doğrulandı.
-- Ubuntu 22.04 ve ROS 2 Humble üzerinde dört paket derlendi. Dağıtık demo beş hedefe
-  çarpışmasız ulaştı. Merkezi ve dağıtık kısa koşular da denendi. Ubuntu üzerinde
-  Pixi/Jazzy ve RViz henüz doğrulanmadı.
-- Windows'ta proje yolu boşluk içeriyorsa `ros2` komutu açılmaz ("failed to create process"); `pixi run launch`
-  bu durumu aşar.
-- E10 deneyindeki yüksek süreç önceliği Linux'ta yetki (`sudo` ya da `CAP_SYS_NICE`) ister.
+E10 deneyinde yüksek süreç önceliği için Linux'ta `CAP_SYS_NICE` gerekebilir.
 
 ## 8. Test, deney, metrik ve örnek çıktılar
 
@@ -219,9 +201,9 @@ pixi run python scripts/render_gif.py results/runs/demo_distributed assets/demo.
   [`results/tables/`](results/tables), şekiller: [`results/figures/`](results/figures).
 - **Her koşunun çıktısı** (`results/runs/<deney>/<koşu>/`): `summary.json`, `timeline.png`, `trajectory.png`,
   `events.csv`, `params.yaml`. Düğüm başına ham CSV kayıtları (≈ 60 MB) depoya konmadı.
-  `pixi run suite` özeti bulunan koşuları atlar. Ham veriyi yeniden üretmek için
-  `pixi run python scripts/run_suite.py --force` kullanın. Tek deney için `--only E1` ekleyebilirsiniz.
-  Önceki koşu aynı üst dizindeki `.backups/` altında saklanır. `pixi run analyze` mevcut özetlerle çalışır.
+  `python3 scripts/run_suite.py` özeti bulunan koşuları atlar. Ham veriyi yeniden üretmek için
+  `python3 scripts/run_suite.py --force` kullanın. Tek deney için `--only E1` ekleyebilirsiniz.
+  Önceki koşu aynı üst dizindeki `.backups/` altında saklanır. `python3 scripts/analyze.py` mevcut özetlerle çalışır.
 
 ### Başlıca sonuçlar
 
@@ -275,14 +257,14 @@ dizüstü bilgisayarda alındı; E3–E8 tek tekrarlıdır.
 **Kalan işler**
 
 1. Beş üyenin CV'lerinin `cv/` klasörüne eklenmesi.
-2. Ubuntu üzerinde Pixi/Jazzy ve RViz doğrulamasının tamamlanması.
+2. Ubuntu üzerinde RViz doğrulamasının tamamlanması.
 3. İsteğe bağlı: tek tekrarlı deneylerin (E3–E8) çoğaltılması; rapor §7'deki gelecek çalışma maddeleri.
 
 | Tarih | Yapılan çalışma | Mevcut durum / sorun | Sonraki adım |
 |---|---|---|---|
 | 2026-11-15 | ROS 2 Jazzy ortamı kuruldu; simülatör, 9 düğüm, guard, ağ emülatörü, deney çalıştırıcı ve analiz betikleri yazıldı; birim testleri eklendi | Dört yerleşim kipinde görev çarpışmasız tamamlanıyor. Sorun: sert öldürülen süreçlerin bıraktığı Fast DDS paylaşımlı bellek artıkları sonraki koşuları bozdu; düzgün kapanış ve artık temizliği eklendi | Deney paketini koşturmak |
 | 2026-11-15 | Deney paketi iki kez koşturuldu ve atıldı; nedenler bulundu ve giderildi: açılışta kilitlenen süreçler (sağlık denetimi + yeniden başlatma), zamanlayıcı çözünürlüğü kaybı (güç kısıtlamasından çıkış), kayıplı hatta tek seferlik hedef mesajının kaybı, görev başlangıcının keşfe göre kapılanması | 29 birim testi geçiyor; açılış keşfi ayrı bir deney (E11) olarak eklendi | Paketi üçüncü kez koşturmak |
-| 2026-11-15 | 106 koşuluk paket ve QoS mikro-kıyaslaması tamamlandı; tablolar, şekiller, GIF'ler üretildi; raporun bulgular, tartışma ve sonuç bölümleri yazıldı; colcon derlemesi, `ros2 launch` ve RViz doğrulandı; Humble uyumluluk ekleri yapıldı | Tamamlandı. Sorun: `ros2` komutu boşluklu yolda açılmıyor → `pixi run launch` sarmalayıcısı eklendi. Ubuntu'da denenmedi; CV'ler eksik | CV'leri eklemek, Ubuntu'da doğrulamak |
+| 2026-11-15 | 106 koşuluk paket ve QoS mikro-kıyaslaması tamamlandı; tablolar, şekiller, GIF'ler üretildi; raporun bulgular, tartışma ve sonuç bölümleri yazıldı; colcon derlemesi, `ros2 launch` ve RViz doğrulandı; Humble uyumluluk ekleri yapıldı | Tamamlandı. Ubuntu'da denenmedi; CV'ler eksik | CV'leri eklemek, Ubuntu'da doğrulamak |
 
 ## 10. Araştırma kaynakları ve referanslar
 

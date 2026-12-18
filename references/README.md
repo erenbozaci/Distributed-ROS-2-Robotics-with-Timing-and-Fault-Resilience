@@ -58,6 +58,6 @@ Raporda (`docs/rapor.md`) ve README'de `[n]` biçiminde atıf yapılan kaynaklar
 |---|---|
 | ROS 2 Jazzy Jalisco | https://docs.ros.org/en/jazzy/ |
 | RoboStack (conda-forge üzerinde ROS 2) | https://robostack.github.io/ |
-| pixi paket yöneticisi | https://pixi.sh/ |
+| ROS 2 bağımlılık yönetimi | https://docs.ros.org/en/humble/Tutorials/Intermediate/Rosdep.html |
 | eProsima Fast DDS | https://fast-dds.docs.eprosima.com/ |
 | Eclipse Cyclone DDS | https://cyclonedds.io/ |

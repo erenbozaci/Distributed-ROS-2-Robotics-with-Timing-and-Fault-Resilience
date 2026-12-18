@@ -4,7 +4,7 @@ Iki soruya deneysel yanit arar:
   A) Mesaj boyutu buyudukce gecikme / kayip / throughput nasil degisir? (RELIABLE ve BEST_EFFORT)
   B) Abone yayincidan YAVAS oldugunda guvenilirlik ve kuyruk derinligi (KEEP_LAST N) gercekte ne yapar?
 
-    pixi run python -m r2g_chaos.qos_bench --out results/qos_bench/fastdds.csv
+    python3 -m r2g_chaos.qos_bench --out results/qos_bench/fastdds.csv
 """
 from __future__ import annotations
 

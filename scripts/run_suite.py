@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Deney paketini (scenarios/suite.yaml) sirayla kosturur. Yarim kalirsa kaldigi yerden devam eder.
 
-    pixi run python scripts/run_suite.py                 # hepsi
-    pixi run python scripts/run_suite.py --only E7 E8    # secili deneyler
-    pixi run python scripts/run_suite.py --force         # mevcut sonuclarin uzerine yaz
+    python3 scripts/run_suite.py                 # hepsi
+    python3 scripts/run_suite.py --only E7 E8    # secili deneyler
+    python3 scripts/run_suite.py --force         # mevcut sonuclarin uzerine yaz
 """
 from __future__ import annotations
 
