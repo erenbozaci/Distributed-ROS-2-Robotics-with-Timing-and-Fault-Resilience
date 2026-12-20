@@ -3,7 +3,7 @@
 **Distributed ROS 2 Robotics with Timing and Fault Resilience**
 Robot Tasarımı ve Uygulamaları (2026–2027) · **Konu No: 24** · Alan: Distributed Robotics & Real-Time Systems
 
-**Grup G02:** Fatih Soyer · Batuhan Özdemir · Yusuf Pehlivan · Yasin Can Keleş · Eren Bozacı
+**Grup G02:** Fatih Soyer · Batuhan Özdemir · Yusuf Pehlivan · Yasin Can Keleş · Eren Bozacı · Ali Caner Tunç
 
 > **Durum (2026-12-18):** Kod, simülasyon, birim testleri, deney paketi (106 koşu + QoS kıyaslaması), sonuç tabloları,
 > şekiller ve teorik rapor tamamlandı. Ubuntu 22.04 ve ROS 2 Humble üzerinde RViz doğrulandı. Üyelerin CV'leri henüz eklenmedi.
