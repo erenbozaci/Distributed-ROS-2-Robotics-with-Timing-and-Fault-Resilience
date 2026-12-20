@@ -9,5 +9,6 @@ Kayıt formu gereği **tüm grup üyelerinin CV dosyaları bu klasörde bulunmal
 | Yusuf Pehlivan | `cv/yusuf_pehlivan_cv.pdf` | ✅ eklendi |
 | Yasin Can Keleş | `cv/yasin_can_keles_cv.pdf` | ⬜ eklenecek |
 | Eren Bozacı | `cv/eren_bozaci_cv.pdf` | ⬜ eklenecek |
+| Ali Caner Tunç | `cv/ali_caner_tunc_cv.pdf` | ✅ eklendi |
 
 Her üye kendi CV'sini PDF olarak bu klasöre koyup tablodaki durumu ✅ yapmalıdır.
