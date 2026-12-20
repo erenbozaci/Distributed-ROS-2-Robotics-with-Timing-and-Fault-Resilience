@@ -2,7 +2,7 @@
 ## Teorik Rapor — Araştırma ve Karşılaştırmalı Analiz
 
 **Ders:** Robot Tasarımı ve Uygulamaları (2026–2027) · **Konu No:** 24 · **Alan:** Distributed Robotics & Real-Time Systems
-**Grup:** G02 — Fatih Soyer, Batuhan Özdemir, Yusuf Pehlivan, Yasin Can Keleş, Eren Bozacı
+**Grup:** G02 — Fatih Soyer, Batuhan Özdemir, Yusuf Pehlivan, Yasin Can Keleş, Eren Bozacı, Ali Caner Tunç
 
 > Bu rapordaki bütün sayılar, bu depodaki kodun `scenarios/suite.yaml` ile tanımlı deney paketi çalıştırılarak
 > üretilmiştir. Ham ölçümler `results/runs/`, özet tablolar `results/tables/`, şekiller `results/figures/`
