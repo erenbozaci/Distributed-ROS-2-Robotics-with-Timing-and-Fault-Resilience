@@ -4,11 +4,11 @@ Kayıt formu gereği **tüm grup üyelerinin CV dosyaları bu klasörde bulunmal
 
 | Üye | Beklenen dosya | Durum |
 |---|---|---|
-| Fatih Soyer | `cv/fatih_soyer_cv.pdf` | ⬜ eklenecek |
-| Batuhan Özdemir | `cv/batuhan_ozdemir_cv.pdf` | ⬜ eklenecek |
+| Fatih Soyer | `cv/fatih_soyer_cv.pdf` | ✅ eklendi |
+| Batuhan Özdemir | `cv/batuhan_ozdemir_cv.pdf` | ✅ eklendi |
 | Yusuf Pehlivan | `cv/yusuf_pehlivan_cv.pdf` | ✅ eklendi |
 | Yasin Can Keleş | `cv/yasin_can_keles_cv.pdf` | ⬜ eklenecek |
-| Eren Bozacı | `cv/eren_bozaci_cv.pdf` | ⬜ eklenecek |
+| Eren Bozacı | `cv/eren_bozaci_cv.pdf` | ✅ eklendi |
 | Ali Caner Tunç | `cv/ali_caner_tunc_cv.pdf` | ✅ eklendi |
 
 Her üye kendi CV'sini PDF olarak bu klasöre koyup tablodaki durumu ✅ yapmalıdır.
